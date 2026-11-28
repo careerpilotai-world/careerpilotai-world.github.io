@@ -420,7 +420,41 @@ buildCV();
 window.print();
 }
 changeLanguage();
-// Traducoes adicionais para portugues
+const idiomasCampos = {
+fr: ["Poste ou mot-clé", "Pays", "Ville ou région", "Salaire annuel minimum", "Mode de travail", "Contrat"],
+es: ["Puesto o palabra clave", "País", "Ciudad o región", "Salario anual mínimo", "Modalidad de trabajo", "Contrato"],
+de: ["Beruf oder Stichwort", "Land", "Stadt oder Region", "Mindestjahresgehalt", "Arbeitsmodell", "Vertrag"],
+it: ["Professione o parola chiave", "Paese", "Città o regione", "Stipendio annuo minimo", "Modalità di lavoro", "Contratto"],
+ar: ["المسمى الوظيفي أو كلمة البحث", "الدولة", "المدينة أو المنطقة", "الحد الأدنى للراتب السنوي", "نمط العمل", "العقد"],
+hi: ["पद या कीवर्ड", "देश", "शहर या क्षेत्र", "न्यूनतम वार्षिक वेतन", "कार्य व्यवस्था", "अनुबंध"],
+bn: ["পদ বা কীওয়ার্ড", "দেশ", "শহর বা অঞ্চল", "ন্যূনতম বার্ষিক বেতন", "কাজের ধরন", "চুক্তি"],
+zh: ["职位或关键词", "国家", "城市或地区", "最低年薪", "工作方式", "合同"]
+};
+function traduzirCamposGlobais() {
+  const idioma = $("language").value;
+  const textos = idiomasCampos[idioma];
+  if (!textos) return;
+
+  const nomes = [
+    "Job title or keyword",
+    "Country",
+    "City or region",
+    "Minimum annual salary",
+    "Work arrangement",
+    "Contract"
+  ];
+
+  document.querySelectorAll("label").forEach(el => {
+    const original = el.dataset.original || el.textContent.trim();
+    const i = nomes.indexOf(original);
+    if (i !== -1) el.textContent = textos[i];
+  });
+}
+
+$("language").addEventListener("change", () => {
+  setTimeout(traduzirCamposGlobais, 0);
+});  
+  // Traducoes adicionais para portugues
 function traduzirInterfacePT() {
   if (document.getElementById("language")?.value !== "pt") return;
   const traducoes = {
