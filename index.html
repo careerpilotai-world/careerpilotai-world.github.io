@@ -403,6 +403,20 @@ const fields=[
 ["Education","education"],
 ["Skills","skills"]
 ];
+const cvTitles = {
+en:["Profile","Experience","Education","Skills"],
+pt:["Perfil","Experiência","Formação","Competências"],
+fr:["Profil","Expérience","Formation","Compétences"],
+es:["Perfil","Experiencia","Formación","Competencias"],
+de:["Profil","Berufserfahrung","Ausbildung","Fähigkeiten"],
+it:["Profilo","Esperienza","Formazione","Competenze"],
+ar:["الملف المهني","الخبرة","التعليم","المهارات"],
+hi:["प्रोफ़ाइल","अनुभव","शिक्षा","कौशल"],
+bn:["প্রোফাইল","অভিজ্ঞতা","শিক্ষা","দক্ষতা"],
+zh:["个人简介","工作经验","教育背景","技能"]
+};
+const cvLang = document.documentElement.lang.toLowerCase().split("-")[0];
+fields.forEach((f,i)=>{f[0]=(cvTitles[cvLang]||cvTitles.en)[i];});  
 fields.forEach(([title,id])=>{
 const value=$(id).value.trim();
 if(value){
