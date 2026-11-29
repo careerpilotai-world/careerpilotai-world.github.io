@@ -519,7 +519,193 @@ changeLanguage = function() {
   mudarIdiomaAnterior();
   traduzirTitulosPT();
 };
+function traduzirInterfaceFR() {
+  if (document.getElementById("language").value !== "fr") return;
 
+  const traducoes = {
+    "Any": "Tous",
+    "Skills": "Compétences",
+    "CV template": "Modèle de CV",
+    "Preview CV": "Aperçu du CV",
+    "Save as PDF": "Enregistrer en PDF",
+    "Global opportunities": "🌍 Opportunités mondiales",
+    "Free CV builder": "📄 Créateur de CV gratuit",
+    "AI-ready platform": "🤖 Plateforme prête pour l'IA",
+    "Your professional CV": "Votre CV professionnel",
+    "Complete the fields to generate your preview.": "Remplissez les champs pour générer votre aperçu.",
+    "Explore jobs across international markets.": "Explorez les offres d'emploi internationales.",
+    "Create a professional CV without a subscription.": "Créez un CV professionnel sans abonnement.",
+    "Advanced AI career tools are planned for future releases.": "Des outils de carrière avancés basés sur l'IA sont prévus.",
+    "Classic": "Classique",
+    "View job / Apply": "Voir l'offre / Postuler"
+  };
+
+  document.querySelectorAll("button,label,h1,h2,h3,h4,strong,p,option").forEach(el => {
+    if (el.children.length) return;
+    const original = el.dataset.tituloOriginal || el.dataset.ptOriginal || el.textContent.trim();
+    if (traducoes[original]) el.textContent = traducoes[original];
+  });
+}
+
+document.getElementById("language").addEventListener("change", () => {
+  setTimeout(traduzirInterfaceFR, 10);
+});
+setTimeout(traduzirInterfaceFR, 10);function traduzirInterfaceGlobal() {
+  const l = $("language").value;
+  const dados = {
+    en: [
+      "Any|Remote|On-site / Hybrid|Full-time|Part-time|Classic|Modern|Minimal",
+      "Full name|Email|Phone|Professional title|Professional summary|Experience|Education|Skills|CV template",
+      "e.g. Hotel Manager|Optional|Your name|Your profession|Describe your professional profile|Previous jobs and achievements|Qualifications|Your main skills",
+      "Preview CV|Save as PDF|Your professional CV|Complete the fields to generate your preview.",
+      "Global opportunities|Explore jobs across international markets.|Free CV builder|Create a professional CV without a subscription.|AI-ready platform|Advanced AI career tools are planned for future releases.",
+      "Global careers. Real opportunities.|Independent career platform. Not affiliated with employers or job boards."
+    ],
+    pt: [
+      "Qualquer|Remoto|Presencial / Híbrido|Tempo inteiro|Tempo parcial|Clássico|Moderno|Minimalista",
+      "Nome completo|Email|Telefone|Título profissional|Resumo profissional|Experiência profissional|Formação académica|Competências|Modelo de currículo",
+      "Ex.: Diretor de hotel|Opcional|O teu nome|A tua profissão|Descreve o teu perfil profissional|Empregos anteriores e conquistas|Habilitações académicas|As tuas principais competências",
+      "Pré-visualizar currículo|Guardar em PDF|O teu currículo profissional|Preenche os campos para gerar a pré-visualização.",
+      "Oportunidades globais|Explora empregos em mercados internacionais.|Criador de currículos gratuito|Cria um currículo profissional sem subscrição.|Plataforma preparada para IA|Estão previstas ferramentas avançadas de IA para futuras versões.",
+      "Carreiras globais. Oportunidades reais.|Plataforma de carreira independente. Sem afiliação a empregadores ou portais de emprego."
+    ],
+    fr: [
+      "Tous|À distance|Sur site / Hybride|Temps plein|Temps partiel|Classique|Moderne|Minimaliste",
+      "Nom complet|E-mail|Téléphone|Titre professionnel|Profil professionnel|Expérience|Formation|Compétences|Modèle de CV",
+      "Ex. : Directeur d'hôtel|Facultatif|Votre nom|Votre profession|Décrivez votre profil professionnel|Emplois précédents et réalisations|Qualifications|Vos principales compétences",
+      "Aperçu du CV|Enregistrer en PDF|Votre CV professionnel|Remplissez les champs pour générer votre aperçu.",
+      "Opportunités mondiales|Explorez les offres d'emploi internationales.|Créateur de CV gratuit|Créez un CV professionnel sans abonnement.|Plateforme prête pour l'IA|Des outils avancés d'IA sont prévus.",
+      "Carrières mondiales. Opportunités réelles.|Plateforme indépendante, non affiliée aux employeurs ou aux sites d'emploi."
+    ],
+    es: [
+      "Cualquiera|Remoto|Presencial / Híbrido|Tiempo completo|Tiempo parcial|Clásico|Moderno|Minimalista",
+      "Nombre completo|Correo electrónico|Teléfono|Título profesional|Perfil profesional|Experiencia|Formación|Competencias|Modelo de CV",
+      "Ej.: Director de hotel|Opcional|Tu nombre|Tu profesión|Describe tu perfil profesional|Empleos anteriores y logros|Cualificaciones|Tus principales competencias",
+      "Vista previa del CV|Guardar en PDF|Tu CV profesional|Completa los campos para generar la vista previa.",
+      "Oportunidades globales|Explora empleos internacionales.|Creador de CV gratuito|Crea un CV profesional sin suscripción.|Plataforma preparada para IA|Se prevén herramientas avanzadas de IA.",
+      "Carreras globales. Oportunidades reales.|Plataforma independiente sin afiliación a empleadores ni portales de empleo."
+    ],
+    de: [
+      "Alle|Remote|Vor Ort / Hybrid|Vollzeit|Teilzeit|Klassisch|Modern|Minimalistisch",
+      "Vollständiger Name|E-Mail|Telefon|Berufsbezeichnung|Berufsprofil|Berufserfahrung|Ausbildung|Fähigkeiten|Lebenslaufvorlage",
+      "Z. B. Hoteldirektor|Optional|Dein Name|Dein Beruf|Beschreibe dein Berufsprofil|Frühere Stellen und Erfolge|Qualifikationen|Deine wichtigsten Fähigkeiten",
+      "Lebenslauf-Vorschau|Als PDF speichern|Dein professioneller Lebenslauf|Fülle die Felder für die Vorschau aus.",
+      "Globale Chancen|Entdecke internationale Stellenangebote.|Kostenloser Lebenslauf-Generator|Erstelle einen Lebenslauf ohne Abonnement.|KI-fähige Plattform|Erweiterte KI-Werkzeuge sind geplant.",
+      "Globale Karrieren. Echte Chancen.|Unabhängige Karriereplattform ohne Verbindung zu Arbeitgebern oder Jobportalen."
+    ],
+    it: [
+      "Qualsiasi|Da remoto|In sede / Ibrido|Tempo pieno|Part-time|Classico|Moderno|Minimalista",
+      "Nome completo|Email|Telefono|Titolo professionale|Profilo professionale|Esperienza|Formazione|Competenze|Modello di CV",
+      "Es. Direttore d'albergo|Facoltativo|Il tuo nome|La tua professione|Descrivi il tuo profilo professionale|Lavori precedenti e risultati|Qualifiche|Le tue principali competenze",
+      "Anteprima CV|Salva come PDF|Il tuo CV professionale|Compila i campi per generare l'anteprima.",
+      "Opportunità globali|Esplora offerte di lavoro internazionali.|Creatore di CV gratuito|Crea un CV senza abbonamento.|Piattaforma predisposta per l'IA|Sono previsti strumenti avanzati di IA.",
+      "Carriere globali. Opportunità reali.|Piattaforma indipendente non affiliata a datori di lavoro o portali di lavoro."
+    ],
+    ar: [
+      "الكل|عن بعد|حضوري أو هجين|دوام كامل|دوام جزئي|كلاسيكي|حديث|بسيط",
+      "الاسم الكامل|البريد الإلكتروني|الهاتف|المسمى المهني|الملخص المهني|الخبرة|التعليم|المهارات|قالب السيرة الذاتية",
+      "مثال: مدير فندق|اختياري|اسمك|مهنتك|صف ملفك المهني|الوظائف السابقة والإنجازات|المؤهلات|مهاراتك الرئيسية",
+      "معاينة السيرة الذاتية|حفظ بصيغة PDF|سيرتك الذاتية المهنية|أكمل الحقول لإنشاء المعاينة.",
+      "فرص عالمية|استكشف الوظائف الدولية.|إنشاء سيرة ذاتية مجاناً|أنشئ سيرة ذاتية دون اشتراك.|منصة جاهزة للذكاء الاصطناعي|أدوات ذكاء اصطناعي متقدمة مخطط لها.",
+      "مسارات مهنية عالمية وفرص حقيقية.|منصة مهنية مستقلة غير تابعة لأصحاب العمل أو مواقع التوظيف."
+    ],
+    hi: [
+      "कोई भी|रिमोट|ऑन-साइट / हाइब्रिड|पूर्णकालिक|अंशकालिक|क्लासिक|आधुनिक|सरल",
+      "पूरा नाम|ईमेल|फोन|पेशेवर पद|पेशेवर सारांश|अनुभव|शिक्षा|कौशल|सीवी टेम्पलेट",
+      "जैसे होटल मैनेजर|वैकल्पिक|आपका नाम|आपका पेशा|अपनी पेशेवर प्रोफ़ाइल बताएं|पिछली नौकरियां और उपलब्धियां|योग्यताएं|आपके मुख्य कौशल",
+      "सीवी पूर्वावलोकन|PDF में सहेजें|आपका पेशेवर सीवी|पूर्वावलोकन के लिए फ़ील्ड भरें।",
+      "वैश्विक अवसर|अंतरराष्ट्रीय नौकरियां खोजें।|मुफ्त सीवी निर्माता|बिना सदस्यता के सीवी बनाएं।|एआई के लिए तैयार प्लेटफ़ॉर्म|उन्नत एआई उपकरण भविष्य में उपलब्ध होंगे।",
+      "वैश्विक करियर। वास्तविक अवसर।|स्वतंत्र करियर प्लेटफ़ॉर्म। नियोक्ताओं या जॉब पोर्टलों से संबद्ध नहीं।"
+    ],
+    bn: [
+      "যেকোনো|দূরবর্তী|সশরীরে / হাইব্রিড|পূর্ণকালীন|খণ্ডকালীন|ক্লাসিক|আধুনিক|সরল",
+      "পূর্ণ নাম|ইমেইল|ফোন|পেশাগত পদ|পেশাগত সারাংশ|অভিজ্ঞতা|শিক্ষা|দক্ষতা|সিভি টেমপ্লেট",
+      "যেমন হোটেল ম্যানেজার|ঐচ্ছিক|আপনার নাম|আপনার পেশা|আপনার পেশাগত পরিচয় দিন|আগের চাকরি ও অর্জন|যোগ্যতা|আপনার প্রধান দক্ষতা",
+      "সিভি প্রিভিউ|PDF হিসেবে সংরক্ষণ|আপনার পেশাদার সিভি|প্রিভিউ তৈরি করতে ঘরগুলো পূরণ করুন।",
+      "বিশ্বব্যাপী সুযোগ|আন্তর্জাতিক চাকরি খুঁজুন।|বিনামূল্যে সিভি নির্মাতা|সাবস্ক্রিপশন ছাড়াই সিভি তৈরি করুন।|এআই প্রস্তুত প্ল্যাটফর্ম|উন্নত এআই সরঞ্জাম ভবিষ্যতের জন্য পরিকল্পিত।",
+      "বিশ্বব্যাপী ক্যারিয়ার। বাস্তব সুযোগ।|স্বাধীন ক্যারিয়ার প্ল্যাটফর্ম। নিয়োগকর্তা বা চাকরির পোর্টালের সঙ্গে যুক্ত নয়।"
+    ],
+    zh: [
+      "不限|远程办公|现场办公 / 混合办公|全职|兼职|经典|现代|简约",
+      "姓名|电子邮箱|电话|职业头衔|职业简介|工作经验|教育背景|技能|简历模板",
+      "例如：酒店经理|选填|您的姓名|您的职业|描述您的职业背景|以往工作与成就|资历|您的主要技能",
+      "预览简历|保存为 PDF|您的专业简历|填写字段以生成预览。",
+      "全球机会|探索国际就业市场。|免费简历制作|无需订阅即可创建专业简历。|支持人工智能的平台|未来计划推出高级人工智能职业工具。",
+      "全球职业发展，真实就业机会。|独立职业平台，与雇主或招聘网站无隶属关系。"
+    ]
+  };
+
+  const [m,c,p,b,f,r] = (dados[l] || dados.en).map(x => x.split("|"));
+
+  const texto = (s,t) => {
+    const e = document.querySelector(s);
+    if(e) e.textContent = t;
+  };
+
+  const menus = {
+    work: [m[0],m[1],m[2]],
+    contract: [m[0],m[3],m[4]],
+    template: [m[5],m[6],m[7]]
+  };
+
+  Object.entries(menus).forEach(([id,a]) => {
+    Array.from($(id).options).forEach((o,i) => {
+      if(a[i] !== undefined) o.textContent = a[i];
+    });
+  });
+
+  try {
+    const paises = new Intl.DisplayNames(
+      [l === "pt" ? "pt-PT" : l],
+      {type:"region"}
+    );
+    Array.from($("country").options).forEach(o => {
+      o.textContent = paises.of(o.value.toUpperCase());
+    });
+  } catch(e) {}
+
+  ["name","email","phone","role","summary","experience","education","skills","template"].forEach((id,i) => {
+    texto('label[for="'+id+'"]',c[i]);
+  });
+
+  ["job","city","salary","name","role","summary","experience","education","skills"].forEach((id,i) => {
+    const indices = [0,1,1,2,3,4,5,6,7];
+    if($(id)) $(id).placeholder = p[indices[i]];
+  });
+
+  texto('button[onclick="buildCV()"]',b[0]);
+  texto('button[onclick="printCV()"]',b[1]);
+
+  const preview = $("cvPreview");
+  if(preview && preview.children.length === 2 &&
+     preview.children[1].matches("p.muted")) {
+    texto("#cvPreview h2",b[2]);
+    texto("#cvPreview p.muted",b[3]);
+  }
+
+  document.querySelectorAll(".feature").forEach((el,i) => {
+    const h = el.querySelector("h3");
+    const par = el.querySelector("p");
+    if(h && f[i*2]) h.textContent = ["🌍 ","📄 ","🤖 "][i]+f[i*2];
+    if(par && f[i*2+1]) par.textContent = f[i*2+1];
+  });
+
+  const rodape = document.querySelector("footer");
+  if(rodape) {
+    rodape.replaceChildren();
+    const pequeno = document.createElement("small");
+    pequeno.textContent = r[1];
+    rodape.append("CareerPilot AI © 2026",
+      document.createElement("br"),r[0],
+      document.createElement("br"),pequeno);
+  }
+}
+
+$("language").addEventListener("change", () => {
+  setTimeout(traduzirInterfaceGlobal, 50);
+});
+
+setTimeout(traduzirInterfaceGlobal, 50);
 traduzirTitulosPT();  
 document.getElementById("language").addEventListener("change", traduzirTitulosPT);</script>
 </body>
