@@ -439,9 +439,18 @@ p.style.fontFamily=template==="classic"?"Georgia,serif":"Arial,sans-serif";
 p.style.borderTop=template==="modern"?"8px solid #16b8db":"none";
 p.querySelector("h2").style.color=template==="minimal"?"#222":"#173a67";
 }
-function printCV(){
-buildCV();
-window.print();
+async function printCV(){
+  buildCV();
+  const img = $("cvPreview").querySelector("img");
+  if (img) {
+    try {
+      await img.decode();
+    } catch (error) {
+      alert("Unable to load photo.");
+      return;
+    }
+  }
+  window.print();
 }
 changeLanguage();
 const idiomasCampos = {
