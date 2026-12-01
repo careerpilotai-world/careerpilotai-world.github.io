@@ -70,7 +70,11 @@ print-color-adjust: exact !important;
     box-shadow: none !important;
   }
 }
-
+@media print {
+  #cvPreview[style*="8px solid"] {
+    border-top: 8px solid #16b8db !important;
+  }
+}
 @media print {
   body > *:not(main) {
     display: none !important;
