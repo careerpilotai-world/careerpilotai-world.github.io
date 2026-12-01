@@ -722,5 +722,47 @@ $("language").addEventListener("change", () => {
 setTimeout(traduzirInterfaceGlobal, 50);
 traduzirTitulosPT();  
 document.getElementById("language").addEventListener("change", traduzirTitulosPT);</script>
-</body>
+<script>
+(() => {
+  const nomes = {
+    pt: "O seu nome",
+    en: "Your name",
+    fr: "Votre nom",
+    es: "Tu nombre",
+    de: "Ihr Name",
+    it: "Il tuo nome",
+    ar: "اسمك",
+    hi: "आपका नाम",
+    bn: "আপনার নাম",
+    zh: "您的姓名"
+  };
+
+  const preview = document.getElementById("cvPreview");
+  const idioma = document.getElementById("language");
+  if (!preview || !idioma) return;
+
+  function traduzirNomeCV() {
+    const titulo = preview.querySelector("h1, h2");
+    if (!titulo) return;
+    if (titulo.textContent.trim() === "Your name" ||
+        titulo.dataset.nomeAutomatico === titulo.textContent) {
+      const nome = nomes[idioma.value] || nomes.en;
+      if (titulo.textContent !== nome) {
+        titulo.textContent = nome;
+      }
+      titulo.dataset.nomeAutomatico = nome;
+    }
+  }
+
+  new MutationObserver(traduzirNomeCV).observe(preview, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
+
+  idioma.addEventListener("change", traduzirNomeCV);
+  window.addEventListener("beforeprint", traduzirNomeCV);
+  traduzirNomeCV();
+})();
+</script></body>
 </html>
