@@ -783,5 +783,51 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
   window.addEventListener("beforeprint", traduzirNomeCV);
   traduzirNomeCV();
 })();
+(() => {
+  const preview = document.getElementById("cvPreview");
+  if (!preview) return;
+  let foto = "";
+
+  function mostrarFoto() {
+    let img = preview.querySelector("#fotoFinalCV");
+    if (!foto) {
+      if (img) img.remove();
+      return;
+    }
+    if (!img) {
+      img = document.createElement("img");
+      img.id = "fotoFinalCV";
+      img.style.cssText = "width:100px;height:120px;object-fit:cover;float:right;margin:0 0 15px 15px;border-radius:6px;";
+      img.src = foto;
+      preview.prepend(img);
+    } else if (img.src !== foto) {
+      img.src = foto;
+    }
+  }
+
+  document.addEventListener("change", e => {
+    if (e.target.type !== "file") return;
+    const ficheiro = e.target.files[0];
+    if (!ficheiro) {
+      foto = "";
+      mostrarFoto();
+      return;
+    }
+    if (!ficheiro.type.startsWith("image/")) return;
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      foto = leitor.result;
+      mostrarFoto();
+    };
+    leitor.readAsDataURL(ficheiro);
+  });
+
+  new MutationObserver(mostrarFoto).observe(preview, {
+    childList: true,
+    subtree: true
+  });
+
+  window.addEventListener("beforeprint", mostrarFoto);
+})();
 </script></body>
 </html>
