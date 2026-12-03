@@ -83,7 +83,14 @@ print-color-adjust: exact !important;
     display: none !important;
   }
 }
-  
+@media print {
+  body *:not(:has(#cvPreview)):not(#cvPreview):not(#cvPreview *) {
+    display: none !important;
+  }
+  #cvPreview {
+    position: static !important;
+  }
+}  
 </style>
 </head>
 <body>
