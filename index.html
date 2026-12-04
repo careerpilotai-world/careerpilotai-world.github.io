@@ -196,6 +196,43 @@ print-color-adjust: exact !important;
 <div class="field">
 <label for="phone">Phone</label>
 <input id="phone" placeholder="+351 ...">
+   <script>
+(() => {
+  const country = document.getElementById("country");
+  const phone = document.getElementById("phone");
+
+  const indicativos = {
+    gb: "+44",
+    pt: "+351",
+    fr: "+33",
+    de: "+49",
+    es: "+34",
+    it: "+39",
+    nl: "+31",
+    be: "+32",
+    at: "+43",
+    pl: "+48",
+    us: "+1",
+    ca: "+1",
+    au: "+61",
+    in: "+91",
+    br: "+55",
+    sg: "+65",
+    cn: "+86",
+    bd: "+880"
+  };
+
+  function atualizarIndicativo() {
+    phone.placeholder =
+      (indicativos[country.value] || "+") + " ...";
+  }
+
+  phone.type = "tel";
+  country.addEventListener("change", atualizarIndicativo);
+  document.addEventListener("DOMContentLoaded", atualizarIndicativo);
+  atualizarIndicativo();
+})();
+   </script>
 </div>
 <div class="field">
 <label for="role">Professional title</label>
@@ -445,6 +482,30 @@ const template=$("template").value;
 p.style.fontFamily=template==="classic"?"Georgia,serif":"Arial,sans-serif";
 p.style.borderTop=template==="modern"?"8px solid #16b8db":"none";
 p.querySelector("h2").style.color=template==="minimal"?"#222":"#173a67";
+  p.style.padding = "28px";
+p.style.lineHeight = "1.5";
+
+const cvColor = template === "modern"
+  ? "#168bdb"
+  : template === "classic"
+  ? "#173a67"
+  : "#222222";
+
+p.querySelector("h2").style.fontSize =
+  template === "modern" ? "32px" : "26px";
+
+p.querySelectorAll("h3").forEach(h => {
+  h.style.color = cvColor;
+  h.style.marginTop = "22px";
+  h.style.paddingBottom = "6px";
+  h.style.borderBottom =
+    template === "modern"
+    ? "3px solid #168bdb"
+    : "1px solid #cccccc";
+  h.style.textTransform =
+    template === "minimal"
+    ? "uppercase" : "none";
+});
 }
 async function printCV(){
   buildCV();
