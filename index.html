@@ -925,5 +925,57 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
 
   traduzirFoto();
 })();
+(() => {
+  const campo = document.getElementById("cvPhoto");
+  const idioma = document.getElementById("language");
+  if (!campo || !idioma) return;
+
+  const textos = {
+    pt: ["Escolher fotografia", "Nenhuma fotografia selecionada"],
+    en: ["Choose photo", "No photo selected"],
+    fr: ["Choisir une photo", "Aucune photo sélectionnée"],
+    es: ["Elegir foto", "Ninguna foto seleccionada"],
+    de: ["Foto auswählen", "Kein Foto ausgewählt"],
+    it: ["Scegli foto", "Nessuna foto selezionata"],
+    ar: ["اختر صورة", "لم يتم اختيار صورة"],
+    hi: ["फोटो चुनें", "कोई फोटो नहीं चुनी गई"],
+    bn: ["ছবি নির্বাচন করুন", "কোনো ছবি নির্বাচিত হয়নি"],
+    zh: ["选择照片", "未选择照片"]
+  };
+
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.style.width = "100%";
+  botao.style.padding = "14px";
+  botao.style.background = "#16b8db";
+  botao.style.color = "#061728";
+  botao.style.fontWeight = "bold";
+
+  const estado = document.createElement("span");
+  estado.style.display = "block";
+  estado.style.marginTop = "8px";
+  estado.style.fontSize = "14px";
+  estado.style.overflowWrap = "anywhere";
+  estado.setAttribute("aria-live", "polite");
+
+  campo.after(botao, estado);
+  campo.style.display = "none";
+
+  botao.addEventListener("click", () => campo.click());
+
+  function atualizar() {
+    const t = textos[idioma.value] || textos.en;
+    botao.textContent = t[0];
+    estado.textContent = campo.files.length
+      ? campo.files[0].name : t[1];
+  }
+
+  campo.addEventListener("change", atualizar);
+  idioma.addEventListener("change", () => {
+    setTimeout(atualizar, 0);
+  });
+
+  atualizar();
+})();
 </script></body>
 </html>
