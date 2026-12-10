@@ -897,5 +897,33 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
 
   window.addEventListener("beforeprint", mostrarFoto);
 })();
+(() => {
+  const textosFoto = {
+    en: "Photo (optional)",
+    pt: "Fotografia (opcional)",
+    fr: "Photo (facultative)",
+    es: "Foto (opcional)",
+    de: "Foto (optional)",
+    it: "Foto (facoltativa)",
+    ar: "الصورة (اختيارية)",
+    hi: "फोटो (वैकल्पिक)",
+    bn: "ছবি (ঐচ্ছিক)",
+    zh: "照片（选填）"
+  };
+
+  function traduzirFoto() {
+    const idioma = document.getElementById("language").value;
+    const label = document.querySelector('label[for="cvPhoto"]');
+    if (label) {
+      label.textContent = textosFoto[idioma] || textosFoto.en;
+    }
+  }
+
+  document.getElementById("language").addEventListener("change", () => {
+    setTimeout(traduzirFoto, 0);
+  });
+
+  traduzirFoto();
+})();
 </script></body>
 </html>
