@@ -1058,7 +1058,29 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
 
         card.append(title, company, location);
 
-        if (/^https?:\/\//i.test(job.url || "")) {
+        if (job.salary_min || job.salary_max) {
+  const salary = document.createElement("p");
+  salary.style.color = "#64ddf5";
+  salary.style.fontWeight = "bold";
+  salary.textContent = [
+    job.salary_min,
+    job.salary_max
+  ].filter(Boolean).map(n =>
+    Number(n).toLocaleString()
+  ).filter((v, i, a) =>
+    a.indexOf(v) === i
+  ).join(" – ");
+  card.append(salary);
+}
+
+if (job.description) {
+  const description = document.createElement("p");
+  description.textContent = job.description;
+  description.style.opacity = "0.85";
+  card.append(description);
+}
+
+if (/^https?:\/\//i.test(job.url || "")) {
           const link = document.createElement("a");
           link.href = job.url;
           link.target = "_blank";
