@@ -977,5 +977,123 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
 
   atualizar();
 })();
+(() => {
+  let pagina = 1;
+  let pesquisa = null;
+
+  window.searchJobs = async function(n = 1) {
+    const results = document.getElementById("results");
+
+    if (n === 1) {
+      pesquisa = new URLSearchParams({
+        q: document.getElementById("job").value.trim(),
+        country: document.getElementById("country").value
+      });
+
+      const city = document.getElementById("city").value.trim();
+      const salary = document.getElementById("salary").value;
+      const contract = document.getElementById("contract").value;
+
+      if (city) pesquisa.set("where", city);
+      if (salary) pesquisa.set("salary_min", salary);
+      if (contract === "full_time") pesquisa.set("full_time", "1");
+      if (contract === "part_time") pesquisa.set("part_time", "1");
+    }
+
+    const idiomas = {
+      pt: ["Anterior", "Seguinte", "Página", "A pesquisar...", "Sem resultados", "Erro na pesquisa", "Ver emprego"],
+      en: ["Previous", "Next", "Page", "Searching...", "No results", "Search error", "View job"],
+      fr: ["Précédent", "Suivant", "Page", "Recherche...", "Aucun résultat", "Erreur", "Voir l'offre"],
+      es: ["Anterior", "Siguiente", "Página", "Buscando...", "Sin resultados", "Error", "Ver empleo"],
+      de: ["Zurück", "Weiter", "Seite", "Suche...", "Keine Ergebnisse", "Fehler", "Stellenangebot"],
+      it: ["Precedente", "Successiva", "Pagina", "Ricerca...", "Nessun risultato", "Errore", "Vedi offerta"],
+      ar: ["السابق", "التالي", "صفحة", "بحث...", "لا نتائج", "خطأ", "عرض الوظيفة"],
+      hi: ["पिछला", "अगला", "पृष्ठ", "खोज...", "कोई परिणाम नहीं", "त्रुटि", "नौकरी देखें"],
+      bn: ["আগের", "পরের", "পৃষ্ঠা", "খোঁজা...", "ফলাফল নেই", "ত্রুটি", "চাকরি দেখুন"],
+      zh: ["上一页", "下一页", "页", "搜索中...", "无结果", "搜索错误", "查看职位"]
+    };
+
+    const t = idiomas[document.getElementById("language").value] || idiomas.en;
+
+    if (!pesquisa.get("q")) {
+      results.textContent = t[4];
+      return;
+    }
+
+    pagina = n;
+    pesquisa.set("page", String(pagina));
+    results.textContent = t[3];
+
+    try {
+      const url = new URL("https://careerpilotai-api.miranda-pacheco1980.workers.dev/");
+      url.search = pesquisa.toString();
+
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (!response.ok || data.error) {
+        throw new Error(data.error || response.status);
+      }
+
+      results.replaceChildren();
+
+      const jobs = data.jobs || [];
+
+      if (!jobs.length) {
+        results.textContent = t[4];
+      }
+
+      jobs.forEach(job => {
+        const card = document.createElement("div");
+        card.className = "panel";
+
+        const title = document.createElement("h3");
+        title.textContent = job.title || "";
+
+        const company = document.createElement("p");
+        company.textContent = job.company || "";
+
+        const location = document.createElement("p");
+        location.textContent = job.location || "";
+
+        card.append(title, company, location);
+
+        if (/^https?:\/\//i.test(job.url || "")) {
+          const link = document.createElement("a");
+          link.href = job.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = t[6];
+          link.style.color = "#64ddf5";
+          card.append(link);
+        }
+
+        results.append(card);
+      });
+
+      const nav = document.createElement("div");
+      nav.style.cssText = "display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:20px 0";
+
+      const prev = document.createElement("button");
+      prev.textContent = t[0];
+      prev.disabled = pagina <= 1;
+      prev.onclick = () => searchJobs(pagina - 1);
+
+      const info = document.createElement("span");
+      info.textContent = t[2] + " " + pagina;
+
+      const next = document.createElement("button");
+      next.textContent = t[1];
+      next.disabled = pagina * 20 >= Number(data.total || 0) || !jobs.length;
+      next.onclick = () => searchJobs(pagina + 1);
+
+      nav.append(prev, info, next);
+      results.append(nav);
+
+    } catch (error) {
+      results.textContent = t[5] + ": " + error.message;
+    }
+  };
+})();
 </script></body>
 </html>
