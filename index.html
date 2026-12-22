@@ -1072,6 +1072,35 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
   ).join(" – ");
   card.append(salary);
 }
+const moedas = {
+  gb: "GBP", uk: "GBP", us: "USD",
+  pt: "EUR", fr: "EUR", de: "EUR",
+  es: "EUR", it: "EUR", nl: "EUR",
+  be: "EUR", at: "EUR", ie: "EUR",
+  ch: "CHF", ca: "CAD", au: "AUD",
+  nz: "NZD", in: "INR", br: "BRL",
+  za: "ZAR", pl: "PLN", sg: "SGD",
+  cn: "CNY", jp: "JPY", bd: "BDT"
+};
+const pais = (pesquisa.get("country") || "").toLowerCase();
+const moeda = moedas[pais];
+const salario = card.querySelector("p[style*='font-weight']");
+
+if (salario && moeda) {
+  salario.textContent = [
+    job.salary_min,
+    job.salary_max
+  ].filter(Boolean).map(n =>
+    Number(n).toLocaleString(undefined, {
+      style: "currency",
+      currency: moeda
+    })
+  ).filter((v, i, a) =>
+    a.indexOf(v) === i
+  ).join(" – ");
+}
+
+
 
 if (job.description) {
   const description = document.createElement("p");
