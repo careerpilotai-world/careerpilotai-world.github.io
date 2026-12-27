@@ -1201,7 +1201,7 @@ if (/^https?:\/\//i.test(job.url || "")) {
       prev.onclick = () => searchJobs(pagina - 1);
 
       const info = document.createElement("span");
-      info.textContent = t[2] + " " + pagina;
+      info.textContent = t[2] + " " + pagina + " / " + Math.max(1, Math.ceil(Number(data.total || 0) / 20));
 
       const next = document.createElement("button");next.type = "button";
       next.textContent = t[1];
