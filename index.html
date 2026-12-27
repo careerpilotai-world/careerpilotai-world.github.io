@@ -1037,7 +1037,22 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
 
       results.replaceChildren();
 
-      const jobs = data.jobs || [];
+      const termo = (pesquisa.get("q") || "").trim().toLowerCase();
+
+const relevancia = job => {
+  const titulo = (job.title || "").toLowerCase();
+
+  if (titulo === termo) return 100;
+  if (titulo.includes(termo)) return 80;
+
+  return termo.split(/\s+/).filter(
+    palavra => titulo.includes(palavra)
+  ).length * 10;
+};
+
+const jobs = [...(data.jobs || [])].sort(
+  (a, b) => relevancia(b) - relevancia(a)
+);
 
       if (!jobs.length) {
         results.textContent = t[4];
