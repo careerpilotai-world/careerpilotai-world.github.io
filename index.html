@@ -1142,6 +1142,15 @@ const jobs = [...(data.jobs || [])].filter(job => {
         location.textContent = job.location || "";
 
         card.append(title, company, location);
+        if (job.created) {
+  const data = new Date(job.created);
+  if (!isNaN(data.getTime())) {
+    const date = document.createElement("p");
+    date.style.color = "#94a3b8";
+    date.textContent = "📅 " + data.toLocaleDateString(document.getElementById("language").value);
+    card.append(date);
+  }
+        }
 
         if (job.salary_min || job.salary_max) {
   const salary = document.createElement("p");
