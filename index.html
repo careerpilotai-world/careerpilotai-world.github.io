@@ -1056,16 +1056,41 @@ const relevancia = job => {
 };
 
 const vistos = new Set();
+const unicos = [];
+
+const normalizar = texto =>
+  String(texto || "").toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ").trim();
 
 const jobs = [...(data.jobs || [])].filter(job => {
   const chave = job.id || job.url;
-  if (!chave) return true;
-  if (vistos.has(chave)) return false;
-  vistos.add(chave);
+  if (chave && vistos.has(chave)) return false;
+
+  const titulo = normalizar(job.title);
+  const empresa = normalizar(job.company);
+  const local = normalizar(job.location);
+  const descricao = normalizar(job.description);
+
+  const duplicado = unicos.some(outro =>
+    titulo && empresa && local &&
+    titulo === outro.titulo &&
+    local === outro.local &&
+    (empresa === outro.empresa ||
+     empresa.startsWith(outro.empresa + " ") ||
+     outro.empresa.startsWith(empresa + " ")) &&
+    descricao.length >= 100 &&
+    outro.descricao.length >= 100 &&
+    (descricao.includes(outro.descricao.slice(0, 100)) ||
+     outro.descricao.includes(descricao.slice(0, 100)))
+  );
+
+  if (duplicado) return false;
+  if (chave) vistos.add(chave);
+
+  unicos.push({titulo, empresa, local, descricao});
   return true;
-}).sort(
-  (a, b) => relevancia(b) - relevancia(a)
-);
+}).sort((a, b) => relevancia(b) - relevancia(a));
 
       if (!jobs.length) {
         results.textContent = t[4];
