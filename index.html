@@ -998,7 +998,8 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
       const city = document.getElementById("city").value.trim();
       const salary = document.getElementById("salary").value;
       const contract = document.getElementById("contract").value;
-
+const work = document.getElementById("work").value;
+if (work) pesquisa.set("work", work);
       if (city) pesquisa.set("where", city);
       if (salary) pesquisa.set("salary_min", salary);
       if (contract === "full_time") pesquisa.set("full_time", "1");
