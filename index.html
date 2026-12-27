@@ -1122,7 +1122,7 @@ const jobs = [...(data.jobs || [])].filter(job => {
 
   unicos.push({titulo, empresa, local, descricao});
   return true;
-}).sort((a, b) => relevancia(b) - relevancia(a));
+}).sort((a, b) => pesquisa.get("sort_by") === "relevance" ? relevancia(b) - relevancia(a) : 0);
 
       if (!jobs.length) {
         results.textContent = t[4];
