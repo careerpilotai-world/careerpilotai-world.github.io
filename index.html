@@ -1081,8 +1081,12 @@ const jobs = [...(data.jobs || [])].filter(job => {
      outro.empresa.startsWith(empresa + " ")) &&
     descricao.length >= 100 &&
     outro.descricao.length >= 100 &&
-    (descricao.includes(outro.descricao.slice(0, 100)) ||
-     outro.descricao.includes(descricao.slice(0, 100)))
+    descricao.split(" ").some((_, i, palavras) =>
+  i + 20 <= palavras.length &&
+  outro.descricao.includes(
+    palavras.slice(i, i + 20).join(" ")
+  )
+)
   );
 
   if (duplicado) return false;
