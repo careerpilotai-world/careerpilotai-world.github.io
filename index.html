@@ -1242,6 +1242,14 @@ if (/^https?:\/\//i.test(job.url || "")) {
   }
   pais.addEventListener("change", atualizarMoeda);
   atualizarMoeda();
+window.addEventListener("load", atualizarMoeda);
+new MutationObserver(() => {
+  const moeda = moedas[pais.value.toLowerCase()] || "";
+  if (campo.placeholder !== moeda) atualizarMoeda();
+}).observe(campo, {
+  attributes: true,
+  attributeFilter: ["placeholder"]
+});
 })();
 </script></body>
 </html>
