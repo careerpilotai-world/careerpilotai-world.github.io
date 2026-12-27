@@ -1055,7 +1055,15 @@ const relevancia = job => {
   ).length * 10;
 };
 
-const jobs = [...(data.jobs || [])].sort(
+const vistos = new Set();
+
+const jobs = [...(data.jobs || [])].filter(job => {
+  const chave = job.id || job.url;
+  if (!chave) return true;
+  if (vistos.has(chave)) return false;
+  vistos.add(chave);
+  return true;
+}).sort(
   (a, b) => relevancia(b) - relevancia(a)
 );
 
