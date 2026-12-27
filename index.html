@@ -1250,6 +1250,24 @@ new MutationObserver(() => {
   attributes: true,
   attributeFilter: ["placeholder"]
 });
-})();
+const rotulo = document.getElementById("salaryLabel");
+
+function atualizarRotulo() {
+  if (!rotulo) return;
+  const moeda = moedas[pais.value.toLowerCase()] || "";
+  const base = rotulo.textContent.replace(/\s*\([A-Z]{3}\)$/, "");
+  const texto = base + (moeda ? " (" + moeda + ")" : "");
+  if (rotulo.textContent !== texto) rotulo.textContent = texto;
+}
+
+pais.addEventListener("change", atualizarRotulo);
+if (rotulo) {
+  new MutationObserver(atualizarRotulo).observe(rotulo, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+}
+atualizarRotulo();})();
 </script></body>
 </html>
