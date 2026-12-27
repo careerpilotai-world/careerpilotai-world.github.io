@@ -1182,7 +1182,7 @@ if (/^https?:\/\//i.test(job.url || "")) {
       const nav = document.createElement("div");
       nav.style.cssText = "display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:20px 0";
 
-      const prev = document.createElement("button");
+      const prev = document.createElement("button");prev.type = "button";
       prev.textContent = t[0];
       prev.disabled = pagina <= 1;
       prev.onclick = () => searchJobs(pagina - 1);
@@ -1190,7 +1190,7 @@ if (/^https?:\/\//i.test(job.url || "")) {
       const info = document.createElement("span");
       info.textContent = t[2] + " " + pagina;
 
-      const next = document.createElement("button");
+      const next = document.createElement("button");next.type = "button";
       next.textContent = t[1];
       next.disabled = pagina * 20 >= Number(data.total || 0) || !jobs.length;
       next.onclick = () => searchJobs(pagina + 1);
