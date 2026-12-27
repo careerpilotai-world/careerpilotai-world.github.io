@@ -1054,7 +1054,7 @@ const labelsTotal = {
   hi: "नौकरियां मिलीं"
 };
 total.textContent = (labelsTotal[document.getElementById("language").value] || labelsTotal.en) + ": " + (data.total ?? "—");
-results.append(total);
+results.append(total);total.scrollIntoView({ behavior: "smooth", block: "start" });
       const termo = (pesquisa.get("q") || "").trim().toLowerCase();
 
 const relevancia = job => {
