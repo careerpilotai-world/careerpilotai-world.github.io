@@ -160,7 +160,7 @@ print-color-adjust: exact !important;
 <input id="city" placeholder="Optional">
 </div>
 <div class="field">
-<label for="salary">Minimum annual salary</label>
+<label for="salary" id="salaryLabel">Minimum annual salary</label>
 <input id="salary" type="number" min="0" placeholder="Optional">
 </div>
 <div class="field">
@@ -1220,6 +1220,28 @@ if (/^https?:\/\//i.test(job.url || "")) {
       results.textContent = t[5] + ": " + error.message;
     }
   };
+})();
+
+(function () {
+  const moedas = {
+    gb:"GBP", uk:"GBP", us:"USD",
+    pt:"EUR", fr:"EUR", de:"EUR",
+    es:"EUR", it:"EUR", nl:"EUR",
+    be:"EUR", at:"EUR", ie:"EUR",
+    ch:"CHF", ca:"CAD", au:"AUD",
+    nz:"NZD", in:"INR", br:"BRL",
+    za:"ZAR", pl:"PLN", sg:"SGD",
+    mx:"MXN", cn:"CNY", jp:"JPY",
+    bd:"BDT"
+  };
+  const pais = document.getElementById("country");
+  const campo = document.getElementById("salary");
+  if (!pais || !campo) return;
+  function atualizarMoeda() {
+    campo.placeholder = moedas[pais.value.toLowerCase()] || "";
+  }
+  pais.addEventListener("change", atualizarMoeda);
+  atualizarMoeda();
 })();
 </script></body>
 </html>
