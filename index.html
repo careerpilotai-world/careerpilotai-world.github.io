@@ -179,6 +179,15 @@ print-color-adjust: exact !important;
 <option value="part_time">Part-time</option>
 </select>
 </div>
+<div class="field">
+  <label for="sort" id="sortLabel">Sort by</label>
+  <select id="sort">
+    <option value="relevance">Most relevant</option>
+    <option value="date">Most recent</option>
+    <option value="salary_desc">Highest salary</option>
+    <option value="salary_asc">Lowest salary</option>
+  </select>
+</div>
 </div>
 <div class="actions">
 <button id="searchBtn" onclick="searchJobs()">Search jobs</button>
@@ -1008,7 +1017,8 @@ if (work) pesquisa.set("work", work);
       if (salary) pesquisa.set("salary_min", salary);
       if (contract === "full_time") pesquisa.set("full_time", "1");
       if (contract === "part_time") pesquisa.set("part_time", "1");
-    }
+    const sort = document.getElementById("sort").value;
+if (sort) pesquisa.set("sort_by", sort);}
 
     const idiomas = {
       pt: ["Anterior", "Seguinte", "Página", "A pesquisar...", "Sem resultados", "Erro na pesquisa", "Ver emprego"],
