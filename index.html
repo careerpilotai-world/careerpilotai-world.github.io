@@ -1041,7 +1041,20 @@ document.getElementById("language").addEventListener("change", traduzirTitulosPT
       }
 
       results.replaceChildren();
-
+const total = document.createElement("h3");
+total.style.cssText = "color:#53d8ff;margin:0 0 20px";
+const labelsTotal = {
+  pt: "Ofertas encontradas",
+  en: "Jobs found",
+  fr: "Offres trouvées",
+  es: "Ofertas encontradas",
+  de: "Gefundene Stellen",
+  it: "Offerte trovate",
+  ar: "الوظائف الموجودة",
+  hi: "नौकरियां मिलीं"
+};
+total.textContent = (labelsTotal[document.getElementById("language").value] || labelsTotal.en) + ": " + (data.total ?? "—");
+results.append(total);
       const termo = (pesquisa.get("q") || "").trim().toLowerCase();
 
 const relevancia = job => {
