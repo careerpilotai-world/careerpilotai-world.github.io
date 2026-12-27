@@ -1134,6 +1134,9 @@ const jobs = [...(data.jobs || [])].filter(job => {
 
         const title = document.createElement("h3");
         title.textContent = job.title || "";
+traduzirTextoIA(job.title || "").then(texto => {
+  title.textContent = texto;
+});
 
         const company = document.createElement("p");
         company.textContent = job.company || "";
@@ -1199,6 +1202,9 @@ if (salario && moeda) {
 if (job.description) {
   const description = document.createElement("p");
   description.textContent = job.description;
+traduzirTextoIA(job.description).then(texto => {
+  description.textContent = texto;
+});
   description.style.opacity = "0.85";
   card.append(description);
 }
@@ -1288,5 +1294,24 @@ if (rotulo) {
   });
 }
 atualizarRotulo();})();
-</script></body>
+async function traduzirTextoIA(texto) {
+  const lang = document.getElementById("language").value;
+
+  if (!texto || !["pt", "en", "fr"].includes(lang)) return texto;
+
+  try {
+    const url = new URL("https://careerpilotai-api.miranda-pacheco1980.workers.dev/translate");
+
+    url.searchParams.set("text", texto);
+    url.searchParams.set("lang", lang);
+
+    const resposta = await fetch(url);
+    if (!resposta.ok) return texto;
+
+    const dados = await resposta.json();
+    return dados.translation || texto;
+  } catch {
+    return texto;
+  }
+}</script></body>
 </html>
