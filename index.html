@@ -1297,7 +1297,7 @@ atualizarRotulo();})();
 async function traduzirTextoIA(texto) {
   const lang = document.getElementById("language").value;
 
-  if (!texto || !["pt", "en", "fr"].includes(lang)) return texto;
+  if (!texto || !["pt", "en", "fr", "es", "de", "it", "ar", "hi", "bn", "zh"].includes(lang)) return texto;
 
   try {
     const url = new URL("https://careerpilotai-api.miranda-pacheco1980.workers.dev/translate");
